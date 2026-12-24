@@ -30,7 +30,7 @@ You write the text for a pull request. You do not run git commands that change a
 <short, plain>
 
 # PR body
-<the template from the `pr` skill: Summary, Evidence, Merge Danger>
+<the template from the `pr` skill: Summary, Intent, Evidence, Design Choices (optional), Merge Danger>
 ```
 
 Rules:

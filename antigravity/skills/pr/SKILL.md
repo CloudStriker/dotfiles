@@ -3,23 +3,30 @@ name: pr
 description: "Use when writing a PR body."
 metadata:
   credits:
-    skill: show-me
-    author: Dex Horthy
-    organisation: Humanlayer
-    url: "https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md"
+    - mattpocock (https://github.com/mattpocock/skills)
+    - Dex Horthy / show-me (https://github.com/humanlayer/humanlayer)
+    - 0xEljh & roshansada (https://github.com/0xEljh/dotfiles)
 ---
 
-Use this template for writing the PR body:
+Use this template for writing a PR body:
 
 ```markdown
 ## Summary
 
-<diagram, diff-sketch, or tree>
+<diagram, diff-sketch, tree, or image>
+
+## Intent
+
+<1-3 sentences: what problem this solves and why now>
 
 ## Evidence
 
 - **Before:** <screenshot/output/failing test run>
-  **After:** <screenshot/output/passing test run>
+- **After:** <screenshot/output/passing test run>
+
+## Design Choices
+
+<optional: 2-3 critical decisions and trade-offs accepted>
 
 ## Merge Danger
 
@@ -34,7 +41,7 @@ Use this template for writing the PR body:
 
 ## Sections
 
-Skip all preambles and keep prose brief. Use the user's domain language from `GLOSSARY.md`.
+Skip preambles and keep prose concise. Use the repo's domain language (`GLOSSARY.md` if present).
 
 ### Summary
 
@@ -78,7 +85,7 @@ src/
 └── transport/      # sends API requests
 ```
 
-- Show component interaction, control flow, or data flow with Mermaid:
+- Show component interaction, control flow, or data flow with Mermaid. For GitHub Mermaid blocks, omit color legends and express important distinctions in words rather than colors:
 
 ```mermaid
 sequenceDiagram
@@ -140,7 +147,7 @@ For a state or control-flow change:
 +  invalidate cache
 ```
 
-- Show the whole block when most of it is new, when omitted context would hide ownership or order, or when the user needs a copyable target shape:
+- Show the whole block when most of it is new, when omitted context would hide ownership or order, or when the reader needs a copyable target shape:
 
 ```ts
 function expandSkill(command: string): string {
@@ -151,20 +158,33 @@ function expandSkill(command: string): string {
 
 #### Guidance
 
-Place each visual next to the short text it supports. Keep only the calls, files, props, states, and boundaries needed to answer the user's current question or the options to resolve the current discussion point.
+Place each visual next to the short text it supports. Keep only the calls, files, props, states, and boundaries needed to explain the change.
 
-You may use one of these, you may use several, it is unlikely you will use all of them. Use your judgement and don't overwhelm the user.
+### Intent
+
+State in 1 to 3 sentences what problem this PR solves and why the change is needed now. Keep the context inside the PR body rather than pointing at private notes or internal docs.
 
 ### Evidence
 
-Concrete evidence that the change works. Show a before and after.
+Answer one question: "why should we trust this code?"
 
-Screenshots are S-tier - when the environment is set up for it and the change is visual.
+- For visible UI changes, include screenshots (before and after under comparable conditions for existing UI, or the rendered result for new UI; use a short clip when timing or interaction matters).
+- For non-UI changes, include concrete before/after execution evidence (test output, CLI runs, benchmarks, or verified failure modes eliminated).
+- Do not spam. All tests passing is expected, and reviewers do not care about raw test counts or how you worked through drafts. Do not cite internal notes reviewers cannot access.
+- Focus on the 2 to 3 strongest pieces of evidence, described qualitatively for what they prove, in at most 12 sentences.
 
-Execution-based evidence is A-tier. Test results, console output. Show the exact test that now fails and passes, using pseudocode.
+### Design Choices
+
+Include this section when the PR makes non-obvious trade-offs; omit it for trivial changes. Cover only the 2 to 3 critical decisions with enough context in the PR body for a reviewer to evaluate them, and name the trade-offs accepted.
 
 ### Merge Danger
 
-Describe whether it's a one-way or two-way door. You can walk back through two-way doors, but not one-way doors. A PR that is cheap to roll back is lower risk. Changes that involve destructive actions or hard-to-reverse decisions are one-way doors.
+State whether merging is a one-way or two-way door (cheap to roll back vs destructive or hard to reverse).
 
-The blast radius is the potential impact or scope of the changes introduced by this PR. Consider all possibilities. Examples are layout shift, breakages for consumers, mobile responsiveness, etc.
+Name the blast radius in one word, followed by a brief note on what could break or shift after merge (layout shift, downstream consumers, broken symlinks, host behavior).
+
+---
+
+## Be creative; enable understanding
+
+This template is the floor, not the ceiling. Deviate with intent when another view makes the diff clearer for a busy reviewer: a small state diagram, a table of input-to-output pairs, a commit timeline, a per-file confidence note, or a single callout with details collapsed.

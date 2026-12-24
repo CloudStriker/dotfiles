@@ -14,7 +14,9 @@ License texts are in `LICENSES/`.
 ## Notes
 
 - `pr`: its Summary section is derived from the `show-me` skill by Dex Horthy
-  (https://github.com/humanlayer/humanlayer). See `antigravity/skills/pr/CREDITS.md`.
+  (https://github.com/humanlayer/humanlayer), and its Intent, Evidence, and Design Choices
+  guidance is adapted from `0xEljh/dotfiles` (https://github.com/0xEljh/dotfiles). See
+  `antigravity/skills/pr/CREDITS.md`.
 - `ui-ux-pro-max`: modified locally. Script paths use `$HOME` and the test files were removed.
   Its data bundles Google Fonts and Phosphor icon metadata; see
   `antigravity/skills/ui-ux-pro-max/data/google-font-licenses.json` and
