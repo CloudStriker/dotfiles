@@ -1,11 +1,16 @@
-# Personal shell config, tracked in the dotfiles repo. Sourced from ~/.bashrc by install.sh.
+# Personal shell config, tracked in the dotfiles repo. Sourced from ~/.bashrc.
 
-export PATH="$HOME/.opencode/bin:$HOME/.local/bin:$PATH"
+case ":$PATH:" in
+  *":$HOME/.local/bin:"*) ;;
+  *) export PATH="$HOME/.local/bin:$PATH" ;;
+esac
 
-eval "$(oh-my-posh init bash --config ~/.config/oh-my-posh/themes/clicknow.omp.json)"
+omp_theme="$HOME/.config/oh-my-posh/themes/clicknow.omp.json"
+command -v oh-my-posh >/dev/null && [ -f "$omp_theme" ] && \
+  eval "$(oh-my-posh init bash --config "$omp_theme")"
+unset omp_theme
 
-# fzf (apt's 0.44 has no `fzf --bash`, so source the files shipped with the package) and zoxide.
-for f in key-bindings completion; do
-  [ -f /usr/share/doc/fzf/examples/$f.bash ] && . /usr/share/doc/fzf/examples/$f.bash
-done
+# shortcut: apt's fzf 0.44 lacks `fzf --bash`, upgrade to `eval "$(fzf --bash)"` on fzf 0.48+
+[ -f /usr/share/doc/fzf/examples/key-bindings.bash ] && . /usr/share/doc/fzf/examples/key-bindings.bash
+[ -f /usr/share/doc/fzf/examples/completion.bash ] && . /usr/share/doc/fzf/examples/completion.bash
 command -v zoxide >/dev/null && eval "$(zoxide init bash)"

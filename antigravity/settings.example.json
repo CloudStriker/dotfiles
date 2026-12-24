@@ -1,0 +1,30 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/settings.json",
+  "model": "Gemini Neon (Medium)",
+  "agentMode": "auto",
+  "toolPermission": "proceed-in-sandbox",
+  "enableTerminalSandbox": true,
+  "allowNonWorkspaceAccess": false,
+  "usageIndicators": [
+    "context",
+    "quota",
+    "reset"
+  ],
+  "trustedWorkspaces": [
+    "/home/YOUR_USER/workspace"
+  ],
+  "permissions": {
+    "deny": [
+      "read_file(/home/YOUR_USER/.secrets)",
+      "write_file(/home/YOUR_USER/.secrets)",
+      "command(git reset --hard)",
+      "command(git clean)",
+      "command(git push --force)",
+      "command(git push -f)",
+      "command(git push --force-with-lease)",
+      "command(regex:git push \\S+ (--force|--force-with-lease|-f))",
+      "command(regex:git push \\S+ \\S+ (--force|--force-with-lease|-f))",
+      "command(gh repo delete)"
+    ]
+  }
+}

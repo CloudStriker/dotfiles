@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "context7": {
+      "serverUrl": "https://mcp.context7.com/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_CONTEXT7_KEY"
+      }
+    },
+    "exa": {
+      "serverUrl": "https://mcp.exa.ai/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_EXA_KEY"
+      }
+    },
+    "firecrawl": {
+      "serverUrl": "https://mcp.firecrawl.dev/v2/mcp-oauth"
+    },
+    "arxiv": {
+      "command": "uvx",
+      "args": [
+        "arxiv-mcp-server"
+      ]
+    }
+  }
+}

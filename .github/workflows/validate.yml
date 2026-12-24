@@ -1,0 +1,83 @@
+name: Validate
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check shell syntax
+        run: bash -n shell/bashrc.custom
+
+      - name: Check JSON and Python files
+        run: |
+          python3 - <<'PY'
+          import json, py_compile
+          from pathlib import Path
+
+          for p in sorted(Path(".").rglob("*.json")):
+              if ".git" in p.parts:
+                  continue
+              json.loads(p.read_text(encoding="utf-8"))
+              print(f"JSON ok: {p}")
+
+          for p in sorted(Path(".").rglob("*.py")):
+              if ".git" in p.parts:
+                  continue
+              py_compile.compile(str(p), doraise=True)
+              print(f"Python ok: {p}")
+          PY
+
+      - name: Check skills and secret hygiene
+        run: |
+          python3 - <<'PY'
+          import re, sys
+          from pathlib import Path
+
+          skills_root = Path("antigravity/skills")
+          skill_dirs = [d for d in sorted(skills_root.iterdir()) if d.is_dir()]
+          assert skill_dirs, "No skills found under antigravity/skills"
+          for d in skill_dirs:
+              sm = d / "SKILL.md"
+              assert sm.is_file(), f"Missing SKILL.md in {d}"
+              head = "\n".join(sm.read_text(encoding="utf-8").splitlines()[:20])
+              assert head.startswith("---\n"), f"Missing YAML frontmatter in {sm}"
+              assert "name:" in head and "description:" in head, f"Incomplete frontmatter in {sm}"
+          print(f"Skills ok ({len(skill_dirs)} skills)")
+
+          forbidden_names = {"mcp_config.json", "settings.json", "PR.md"}
+          secret_re = re.compile(r"(ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9]{20,}|ctx7sk|Bearer (?!YOUR_)[A-Za-z0-9._-]{20,})")
+          errors = []
+          for p in sorted(Path(".").rglob("*")):
+              if ".git" in p.parts or "__pycache__" in p.parts or not p.is_file():
+                  continue
+              if p.name in forbidden_names or ".secrets" in p.parts:
+                  errors.append(f"Forbidden file tracked: {p}")
+              if p == Path(".github/workflows/validate.yml"):
+                  continue
+              try:
+                  txt = p.read_text(encoding="utf-8")
+              except UnicodeDecodeError:
+                  continue
+              if secret_re.search(txt):
+                  errors.append(f"Possible secret detected in: {p}")
+          if errors:
+              print("\n".join(errors), file=sys.stderr)
+              sys.exit(1)
+          print("Secret hygiene ok")
+          PY
