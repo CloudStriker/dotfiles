@@ -46,7 +46,7 @@ Express all times and dates in JST (UTC+9). Convert from other time zones and ne
 ## 6. Pre-completion review (`code-review`, `pr-readiness`)
 
 - After a feature or multi-file change, apply `code-review` before calling the task done.
-- Check two things: (a) repo coding standards and `ponytail` rules, (b) faithfulness to the agreed spec.
+- Check two things: (a) correctness, security, repo standards, and `ponytail` rules, (b) faithfulness to the agreed spec.
 - When preparing a branch for PR publication or merge readiness, use `pr-readiness`.
 
 ## 7. Writing style (`humanizer`, `pr`)
